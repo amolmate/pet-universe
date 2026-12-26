@@ -1,0 +1,10 @@
+server:
+  port: 8083
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:vets-service;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  application:
+    name: vets-service

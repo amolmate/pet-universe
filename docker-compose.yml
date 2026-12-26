@@ -1,0 +1,41 @@
+services:
+  zipkin:
+    image: openzipkin/zipkin:3.4
+    ports:
+      - "9411:9411"
+
+  postgres-owner:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: petuniverse_owner
+      POSTGRES_USER: petuniverse
+      POSTGRES_PASSWORD: petuniverse
+    ports:
+      - "5433:5432"
+
+  postgres-pets:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: petuniverse_pets
+      POSTGRES_USER: petuniverse
+      POSTGRES_PASSWORD: petuniverse
+    ports:
+      - "5434:5432"
+
+  postgres-vets:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: petuniverse_vets
+      POSTGRES_USER: petuniverse
+      POSTGRES_PASSWORD: petuniverse
+    ports:
+      - "5435:5432"
+
+  postgres-genai:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: petuniverse_genai
+      POSTGRES_USER: petuniverse
+      POSTGRES_PASSWORD: petuniverse
+    ports:
+      - "5436:5432"
