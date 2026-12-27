@@ -6,11 +6,11 @@ import org.springframework.boot.health.contributor.HealthIndicator;
 import org.springframework.stereotype.Component;
 
 @Component
-public class ConfigServerHealthIndicator implements HealthIndicator {
+public class ConfigCloudServerHealthIndicator implements HealthIndicator {
 
 	private final String activeProfiles;
 
-	public ConfigServerHealthIndicator(@Value("${spring.profiles.active:native}") String activeProfiles) {
+	public ConfigCloudServerHealthIndicator(@Value("${spring.profiles.active:native}") String activeProfiles) {
 		this.activeProfiles = activeProfiles;
 	}
 
