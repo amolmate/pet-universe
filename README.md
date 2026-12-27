@@ -34,6 +34,12 @@ Logins (demo only — plaintext passwords; replace with Spring Security + JWT):
 
 Demo users are seeded on startup (see `DataLoader` in each service).
 
+## Spring Cloud Config
+
+Central YAML lives in **`config/`** at the repo root. The **config-server** (port **8888**) serves it to every service using profile **`dev`** by default.
+
+See **[config/CONFIG_SERVER.md](config/CONFIG_SERVER.md)** for native vs Git backend, curl examples, and `/actuator/refresh`.
+
 ## Run locally
 
 **1. Optional observability & Postgres**
@@ -42,7 +48,7 @@ Demo users are seeded on startup (see `DataLoader` in each service).
 docker compose up -d zipkin
 ```
 
-**2. Start infrastructure** (separate terminals, from repo root)
+**2. Start infrastructure** (separate terminals, from repo root — **config-server first**)
 
 ```bash
 ./mvnw -pl config-server spring-boot:run

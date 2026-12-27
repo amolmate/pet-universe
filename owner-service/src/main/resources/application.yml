@@ -1,10 +1,7 @@
 spring:
   application:
     name: owner-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   config:
-    import: optional:configserver:http://localhost:8888
-
-management:
-  zipkin:
-    tracing:
-      endpoint: http://localhost:9411/api/v2/spans
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}

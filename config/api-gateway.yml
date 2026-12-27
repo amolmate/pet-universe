@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: owner-service
+          uri: lb://owner-service
+          predicates:
+            - Path=/api/owners/**,/api/auth/owners/**,/api/auth/admin/**
+        - id: pets-service
+          uri: lb://pets-service
+          predicates:
+            - Path=/api/pets/**
+        - id: vets-service
+          uri: lb://vets-service
+          predicates:
+            - Path=/api/vets/**,/api/auth/vets/**,/api/veterinary-services/**
+        - id: genai-service
+          uri: lb://genai-service
+          predicates:
+            - Path=/api/genai/**

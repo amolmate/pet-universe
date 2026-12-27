@@ -1,4 +1,10 @@
-# Shared defaults for all PetUniverse services
+# Shared by every PetUniverse service (Config Server serves this + service-specific files)
+
+petuniverse:
+  platform:
+    name: PetUniverse
+    environment: default
+    config-message: Central configuration from Spring Cloud Config Server
 
 eureka:
   client:
@@ -11,7 +17,11 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
+        include: health,info,metrics,refresh
+  endpoint:
+    health:
+      probes:
+        enabled: true
   tracing:
     sampling:
       probability: 1.0

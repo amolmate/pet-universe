@@ -1,0 +1,13 @@
+# Activate with: SPRING_PROFILES_ACTIVE=git
+# Serves YAML from the config/ folder in your GitHub repository (main branch).
+
+spring:
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${PETUNIVERSE_CONFIG_GIT_URI:https://github.com/amolmate/pet-universe.git}
+          default-label: ${PETUNIVERSE_CONFIG_GIT_LABEL:main}
+          search-paths: config
+          clone-on-start: true
+          force-pull: true

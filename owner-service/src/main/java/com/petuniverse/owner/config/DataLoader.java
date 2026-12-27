@@ -11,8 +11,11 @@ import org.springframework.context.annotation.Configuration;
 public class DataLoader {
 
 	@Bean
-	CommandLineRunner seedOwners(OwnerRepository ownerRepository) {
+	CommandLineRunner seedOwners(OwnerRepository ownerRepository, OwnerServiceProperties properties) {
 		return args -> {
+			if (!properties.isDemoDataEnabled()) {
+				return;
+			}
 			if (ownerRepository.count() > 0) {
 				return;
 			}

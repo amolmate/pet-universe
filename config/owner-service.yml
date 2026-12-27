@@ -2,9 +2,13 @@ server:
   port: 8081
 
 spring:
+  application:
+    name: owner-service
   datasource:
     url: jdbc:h2:mem:owner-service;DB_CLOSE_DELAY=-1
     username: sa
     password:
-  application:
-    name: owner-service
+
+petuniverse:
+  owner:
+    demo-data-enabled: true

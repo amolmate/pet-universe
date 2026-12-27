@@ -1,0 +1,15 @@
+petuniverse:
+  platform:
+    environment: dev
+    config-message: "dev profile — edit config/ and POST /actuator/refresh on a service to reload @RefreshScope beans"
+  owner:
+    demo-data-enabled: true
+  pets:
+    demo-data-enabled: true
+  vets:
+    demo-data-enabled: true
+
+logging:
+  level:
+    com.petuniverse: DEBUG
+    org.springframework.cloud.config: INFO
