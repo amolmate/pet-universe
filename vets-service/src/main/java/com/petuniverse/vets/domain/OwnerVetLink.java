@@ -7,11 +7,16 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(
 	name = "owner_vet_links",
 	uniqueConstraints = @UniqueConstraint(columnNames = { "owner_id", "vet_id" }))
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class OwnerVetLink {
 
 	@Id
@@ -24,23 +29,8 @@ public class OwnerVetLink {
 	@Column(name = "vet_id", nullable = false)
 	private Long vetId;
 
-	protected OwnerVetLink() {
-	}
-
 	public OwnerVetLink(Long ownerId, Long vetId) {
 		this.ownerId = ownerId;
 		this.vetId = vetId;
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public Long getOwnerId() {
-		return ownerId;
-	}
-
-	public Long getVetId() {
-		return vetId;
 	}
 }

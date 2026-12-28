@@ -4,6 +4,7 @@ import com.petuniverse.vets.domain.VeterinaryOffering;
 import com.petuniverse.vets.service.VeterinaryOfferingService;
 import com.petuniverse.vets.web.dto.VeterinaryOfferingRequest;
 import com.petuniverse.vets.web.dto.VeterinaryOfferingResponse;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,7 +39,7 @@ public class VeterinaryOfferingController {
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public VeterinaryOfferingResponse create(@RequestBody VeterinaryOfferingRequest request) {
+	public VeterinaryOfferingResponse create(@Valid @RequestBody VeterinaryOfferingRequest request) {
 		VeterinaryOffering offering = new VeterinaryOffering(
 			request.vetId(),
 			request.name(),
@@ -48,7 +49,9 @@ public class VeterinaryOfferingController {
 	}
 
 	@PutMapping("/{id}")
-	public VeterinaryOfferingResponse update(@PathVariable Long id, @RequestBody VeterinaryOfferingRequest request) {
+	public VeterinaryOfferingResponse update(
+		@PathVariable Long id,
+		@Valid @RequestBody VeterinaryOfferingRequest request) {
 		return VeterinaryOfferingResponse.from(
 			offeringService.update(id, request.name(), request.description(), request.price()));
 	}

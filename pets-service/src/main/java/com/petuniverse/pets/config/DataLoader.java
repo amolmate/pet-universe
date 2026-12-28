@@ -12,13 +12,14 @@ import org.springframework.context.annotation.Configuration;
 public class DataLoader {
 
 	@Bean
-	CommandLineRunner seedPets(PetRepository petRepository) {
+	CommandLineRunner seedPets(PetsServiceProperties properties, PetRepository petRepository) {
 		return args -> {
-			if (petRepository.count() > 0) {
+			if (!properties.isDemoDataEnabled() || petRepository.count() > 0) {
 				return;
 			}
-			petRepository.save(new Pet(1L, "Buddy", "Dog", LocalDate.of(2020, 5, 12)));
-			petRepository.save(new Pet(1L, "Mittens", "Cat", LocalDate.of(2022, 1, 3)));
+			petRepository.save(
+				new Pet(1L, "Buddy", "Dog", LocalDate.of(2020, 5, 12), "Friendly golden retriever mix."));
+			petRepository.save(new Pet(1L, "Mittens", "Cat", LocalDate.of(2022, 1, 3), "Indoor cat, shy with strangers."));
 		};
 	}
 }

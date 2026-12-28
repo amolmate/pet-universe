@@ -8,9 +8,16 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "veterinary_services")
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class VeterinaryOffering {
 
 	@Id
@@ -29,45 +36,10 @@ public class VeterinaryOffering {
 	@Column(nullable = false)
 	private BigDecimal price;
 
-	protected VeterinaryOffering() {
-	}
-
 	public VeterinaryOffering(Long vetId, String name, String description, BigDecimal price) {
 		this.vetId = vetId;
 		this.name = name;
 		this.description = description;
-		this.price = price;
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public Long getVetId() {
-		return vetId;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public String getDescription() {
-		return description;
-	}
-
-	public BigDecimal getPrice() {
-		return price;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public void setDescription(String description) {
-		this.description = description;
-	}
-
-	public void setPrice(BigDecimal price) {
 		this.price = price;
 	}
 }

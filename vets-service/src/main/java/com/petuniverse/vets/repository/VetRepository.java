@@ -10,4 +10,6 @@ public interface VetRepository extends JpaRepository<Vet, Long> {
 	Optional<Vet> findByEmailAndPassword(String email, String password);
 
 	boolean existsByEmail(String email);
+
+	java.util.List<Vet> findBySpecialtyContainingIgnoreCase(String specialty);
 }

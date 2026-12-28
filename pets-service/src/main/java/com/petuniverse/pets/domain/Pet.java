@@ -8,9 +8,16 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "pets")
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Pet {
 
 	@Id
@@ -28,45 +35,18 @@ public class Pet {
 
 	private LocalDate birthDate;
 
-	protected Pet() {
-	}
+	@Column(length = 2000)
+	private String notes;
 
 	public Pet(Long ownerId, String name, String species, LocalDate birthDate) {
+		this(ownerId, name, species, birthDate, null);
+	}
+
+	public Pet(Long ownerId, String name, String species, LocalDate birthDate, String notes) {
 		this.ownerId = ownerId;
 		this.name = name;
 		this.species = species;
 		this.birthDate = birthDate;
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public Long getOwnerId() {
-		return ownerId;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public String getSpecies() {
-		return species;
-	}
-
-	public LocalDate getBirthDate() {
-		return birthDate;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public void setSpecies(String species) {
-		this.species = species;
-	}
-
-	public void setBirthDate(LocalDate birthDate) {
-		this.birthDate = birthDate;
+		this.notes = notes;
 	}
 }

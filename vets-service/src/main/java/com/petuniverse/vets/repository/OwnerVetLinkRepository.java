@@ -13,4 +13,6 @@ public interface OwnerVetLinkRepository extends JpaRepository<OwnerVetLink, Long
 	List<OwnerVetLink> findByOwnerId(Long ownerId);
 
 	Optional<OwnerVetLink> findByOwnerIdAndVetId(Long ownerId, Long vetId);
+
+	void deleteByVetId(Long vetId);
 }

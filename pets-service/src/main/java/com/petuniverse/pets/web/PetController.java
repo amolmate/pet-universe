@@ -2,8 +2,11 @@ package com.petuniverse.pets.web;
 
 import com.petuniverse.pets.domain.Pet;
 import com.petuniverse.pets.service.PetService;
-import com.petuniverse.pets.web.dto.PetRequest;
+import com.petuniverse.pets.web.dto.PetDetailResponse;
+import com.petuniverse.pets.web.dto.PetRegisterRequest;
 import com.petuniverse.pets.web.dto.PetResponse;
+import com.petuniverse.pets.web.dto.PetUpdateRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,8 +30,10 @@ public class PetController {
 	}
 
 	@GetMapping
-	public java.util.List<PetResponse> list(@RequestParam(required = false) Long ownerId) {
-		return petService.findAll(ownerId).stream().map(PetResponse::from).toList();
+	public java.util.List<PetResponse> list(
+		@RequestParam(required = false) Long ownerId,
+		@RequestParam(required = false) String species) {
+		return petService.findAll(ownerId, species).stream().map(PetResponse::from).toList();
 	}
 
 	@GetMapping("/{id}")
@@ -36,16 +41,27 @@ public class PetController {
 		return PetResponse.from(petService.getById(id));
 	}
 
+	@GetMapping("/{id}/details")
+	public PetDetailResponse details(@PathVariable Long id) {
+		return petService.getDetails(id);
+	}
+
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public PetResponse create(@RequestBody PetRequest request) {
-		Pet pet = new Pet(request.ownerId(), request.name(), request.species(), request.birthDate());
-		return PetResponse.from(petService.create(pet));
+	public PetResponse register(@Valid @RequestBody PetRegisterRequest request) {
+		Pet pet = new Pet(
+			request.ownerId(),
+			request.name(),
+			request.species(),
+			request.birthDate(),
+			request.notes());
+		return PetResponse.from(petService.register(pet));
 	}
 
 	@PutMapping("/{id}")
-	public PetResponse update(@PathVariable Long id, @RequestBody PetRequest request) {
-		return PetResponse.from(petService.update(id, request.name(), request.species(), request.birthDate()));
+	public PetResponse update(@PathVariable Long id, @Valid @RequestBody PetUpdateRequest request) {
+		return PetResponse.from(
+			petService.update(id, request.name(), request.species(), request.birthDate(), request.notes()));
 	}
 
 	@DeleteMapping("/{id}")
