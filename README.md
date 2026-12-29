@@ -42,7 +42,17 @@ See **[config/CONFIG_SERVER.md](config/CONFIG_SERVER.md)** for native vs Git bac
 
 ## Run locally
 
-**1. Optional observability & Postgres**
+**0. PostgreSQL (local install)**
+
+Create four databases in pgAdmin (or run `scripts/create-local-databases.sql` against the `postgres` database).
+
+```bash
+export POSTGRES_PASSWORD='your-postgres-user-password'
+```
+
+Services use user **`postgres`** and databases `owner_service`, `pets_service`, `vets_service`, `genai_service` on `localhost:5432` (see `config/application-dev.yml` and `config/*-service.yml`). Config Server defaults to **native** (local `config/`); use `SPRING_PROFILES_ACTIVE=git` to load from GitHub instead.
+
+**1. Optional observability**
 
 ```bash
 docker compose up -d zipkin

@@ -5,9 +5,8 @@ spring:
   application:
     name: pets-service
   datasource:
-    url: jdbc:h2:mem:pets-service;DB_CLOSE_DELAY=-1
-    username: sa
-    password:
+    url: jdbc:postgresql://localhost:5432/pets_service
+    driver-class-name: org.postgresql.Driver
 
 petuniverse:
   pets:
